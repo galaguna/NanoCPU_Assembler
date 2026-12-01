@@ -1,2 +1,11 @@
+Typical Nano-120 assembler program:
 
-This folder contains some example code in assembly language.
+The assembler code in the file Nano_iterated_cum_code.asm is an iterated accumulation program. Essentially, it accumulates a sequence of four integer values stored in RAM, starting at address 0x00. The code consists of two code blocks: the first, containing the main body of the program, starts at address 0x000 in ROM (line 3), and the second, containing a subroutine, starts at address 0x030 in ROM (line 29). In the main body of the program, the first step is to initialize the relevant variables: specifically, on line 4, the value 0 is loaded into register A; Register A is then used to initialize the contents of register ACC (lines 6 and 7), the location RAM[0x4] (line 9), and the data pointer at location RAM[0x5] (line 11), with all these locations initialized to zero. Next, to perform the iteration, the pair of dedicated registers I and N is used: register I, which will be incremented with each iteration (line 21), is initialized to 0 (line 13); while register N, which stores the number of iterations, is initialized to 4 (line 14).
+
+In each iteration of the loop, labeled TRY, a piece of data stored in RAM is retrieved using the pointer (with post-increment) located at RAM[0x5] (line 18), and the ACCUM subroutine is called to accumulate the data retrieved from RAM with the contents of the ACC accumulator register (line 30). Finally, after the fourth iteration is verified (line 22), the loop is exited to retrieve the lower half of the ACC register (line 25) and store it at RAM[0x4] (line 26).
+
+On the other hand, the file Nano_iterated_cum_data.hex contains the data sequence to be processed in RAM. The complete sequence loaded into RAM, starting at address 0x0, is [1, 2, 3, 4, 0, 0]. However, since the data sequence in RAM to be processed consists of the first four values, starting at address 0x0, the data sequence to be processed is [1, 2, 3, 4]. Knowing that the program accumulates the first four values, the final result of the iterated accumulation is expected to be 10, a value that should be stored at address RAM[0x4]. 
+
+As for the addresses of the data locations, the value 0x01 will be stored at address RAM[0x0], the value 0x02 in RAM[0x1], the value 0x03 in RAM[0x2], and the value 0x04 in RAM[0x3], such that the last two values are redundant initialization values for the locations RAM[0x4] (the location for the result) and RAM[0x5] (the location for the data pointer).
+
+
